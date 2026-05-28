@@ -1,0 +1,6 @@
+# OS
+.DS_Store
+
+# Local dev tooling (not part of the deployable site)
+.serve.mjs
+.claude/

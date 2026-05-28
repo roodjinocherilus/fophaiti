@@ -1,0 +1,2486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forum d'Orientation Professionnelle 2026 | Comprendre. Choisir. Réussir.</title>
+  <meta name="description" content="Le Forum d'Orientation Professionnelle 2026 aide les jeunes haïtiens à mieux comprendre les filières, les métiers d'avenir, les opportunités académiques et les parcours professionnels possibles." />
+  <meta name="theme-color" content="#16578D" />
+  <link rel="canonical" href="https://www.fophaiti.com/" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FOP 2026" />
+  <meta property="og:title" content="Forum d'Orientation Professionnelle 2026" />
+  <meta property="og:description" content="Une initiative de la FASLG et de Mapou Lab pour aider les jeunes à mieux comprendre, mieux choisir et mieux préparer leur avenir." />
+  <meta property="og:url" content="https://www.fophaiti.com/" />
+  <meta property="og:image" content="https://www.fophaiti.com/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Forum d'Orientation Professionnelle 2026" />
+  <meta name="twitter:description" content="Comprendre les métiers. Choisir sa voie. Réussir son avenir." />
+  <meta name="twitter:image" content="https://www.fophaiti.com/assets/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+  /* ═══════════════════════════════════════
+     DESIGN TOKENS — extracted from FOP 2026 deck
+  ═══════════════════════════════════════ */
+  :root {
+    --navy:        #16578D;
+    --navy-deep:   #0F3F69;
+    --navy-ink:    #243B55;
+    --orange:      #F48924;
+    --orange-soft: #FFAC5E;
+    --orange-tint: #FFF1E1;
+    --blue-tint:   #ECF5FB;
+    --bg:          #F7FAFA;
+    --white:       #FFFFFF;
+    --ink:         #1A2233;
+    --ink-mid:     rgba(26,34,51,.66);
+    --ink-dim:     rgba(26,34,51,.42);
+    --line:        rgba(22,87,141,.10);
+    --line-strong: rgba(22,87,141,.18);
+    --shadow-sm:   0 6px 16px -8px rgba(22,87,141,.16);
+    --shadow:     0 20px 44px -24px rgba(22,87,141,.24);
+    --shadow-lg:  0 36px 72px -30px rgba(22,87,141,.32);
+    --r-sm:        10px;
+    --r-md:        18px;
+    --r-lg:        28px;
+    --nav-h:       72px;
+    --ann-h:       40px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+  .container {
+    width: min(100% - 40px, 1200px);
+    margin: 0 auto;
+  }
+
+  /* ═══════════════════════════════════════
+     ANNOUNCEMENT BAR
+  ═══════════════════════════════════════ */
+  .announce {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: .01em;
+    height: var(--ann-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    position: relative;
+    z-index: 60;
+  }
+  .announce span { opacity: .9; }
+  .announce strong { color: var(--orange-soft); font-weight: 700; margin-right: 6px; }
+  .announce .sep { margin: 0 12px; opacity: .35; }
+  @media (max-width: 640px) { .announce { font-size: 12px; }
+    .announce .sep, .announce .hide-sm { display: none; } }
+
+  /* ═══════════════════════════════════════
+     NAVBAR
+  ═══════════════════════════════════════ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid transparent;
+    transition: background .25s, border-color .25s, box-shadow .25s;
+  }
+  .nav.scrolled {
+    background: rgba(255,255,255,.92);
+    border-bottom-color: var(--line);
+    box-shadow: 0 12px 24px -20px rgba(22,87,141,.25);
+  }
+  .nav-inner {
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    color: var(--navy-ink);
+    letter-spacing: .01em;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+  }
+  .brand-text { line-height: 1.05; font-size: 15px; }
+  .brand-text small {
+    display: block;
+    font-size: 11px;
+    color: var(--ink-mid);
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: .82;
+    transition: opacity .15s, color .15s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--navy); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white) !important;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13.5px;
+    transition: transform .18s, box-shadow .18s, background .18s;
+    opacity: 1 !important;
+    box-shadow: 0 6px 14px -6px rgba(244,137,36,.55);
+  }
+  .nav-cta:hover { transform: translateY(-1px); background: #ff9a36; }
+
+  .nav-burger {
+    width: 40px; height: 40px;
+    display: none;
+    align-items: center; justify-content: center;
+    border-radius: 10px;
+    color: var(--navy-ink);
+  }
+  .nav-burger svg { width: 22px; height: 22px; }
+
+  @media (max-width: 980px) {
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+    .nav.open .nav-links {
+      display: flex;
+      position: absolute;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--white);
+      padding: 8px 20px 18px;
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .nav.open .nav-links li { border-bottom: 1px solid var(--line); }
+    .nav.open .nav-links li:last-child { border-bottom: 0; padding-top: 10px; }
+    .nav.open .nav-links a { padding: 14px 4px; display: block; }
+    .nav.open .nav-cta { display: inline-block; text-align: center; }
+  }
+
+  /* ═══════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════ */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(1100px 600px at 85% 18%, rgba(244,137,36,.18), transparent 60%),
+      radial-gradient(900px 700px at 8% 90%, rgba(255,172,94,.10), transparent 65%),
+      linear-gradient(180deg, #16578D 0%, #0F3F69 100%);
+    color: var(--white);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 64px;
+    align-items: center;
+    padding: 104px 0 128px;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: var(--white);
+    padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    margin-bottom: 30px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .hero-eyebrow .dot {
+    width: 8px; height: 8px;
+    background: var(--orange);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(244,137,36,.25);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(244,137,36,.25); }
+    50%      { box-shadow: 0 0 0 8px rgba(244,137,36,.05); }
+  }
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: clamp(38px, 6vw, 74px);
+    line-height: .97;
+    letter-spacing: -.028em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    text-transform: none;
+    color: var(--orange-soft);
+    display: block;
+    font-size: .42em;
+    letter-spacing: .01em;
+    margin-top: 16px;
+    line-height: 1.2;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,.84);
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 540px;
+    margin-bottom: 40px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: .005em;
+    transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1), background .2s, color .2s, border-color .2s;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+    position: relative;
+  }
+  .btn svg { width: 16px; height: 16px; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    box-shadow: 0 14px 28px -14px rgba(244,137,36,.7), 0 2px 0 rgba(0,0,0,.04) inset;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    background: #ff9a36;
+    box-shadow: 0 22px 38px -16px rgba(244,137,36,.8), 0 2px 0 rgba(0,0,0,.04) inset;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    border-color: rgba(255,255,255,.32);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.6); }
+  .btn-dark {
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 14px 30px -16px rgba(22,87,141,.65);
+  }
+  .btn-dark:hover { transform: translateY(-2px); background: var(--navy-deep); }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    gap: 0;
+    color: rgba(255,255,255,.9);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .hero-facts > div {
+    padding: 0 18px;
+    border-left: 1px solid rgba(255,255,255,.18);
+    line-height: 1.4;
+  }
+  .hero-facts > div:first-child { padding-left: 0; border-left: 0; }
+  .hero-facts strong {
+    display: block;
+    color: var(--white);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  @media (max-width: 720px) {
+    .hero-facts { grid-template-columns: repeat(2, 1fr); gap: 22px; font-size: 12.5px; }
+    .hero-facts > div { padding: 0; border-left: 0; }
+    .hero-eyebrow { font-size: 11.5px; padding: 7px 13px 7px 10px; line-height: 1.45; }
+  }
+
+  /* Hero visual: stacked hex composition */
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1.05;
+    margin-left: auto;
+    justify-self: end;
+    animation: floatY 7s ease-in-out infinite;
+  }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  .hero-visual .hex-orange,
+  .hero-visual .hex-blue,
+  .hero-visual .hex-mini {
+    position: absolute;
+  }
+  .hero-visual .hex-orange {
+    width: 78%; height: 78%;
+    top: 0; right: 0;
+    background: linear-gradient(155deg, #FFAC5E 0%, #F48924 55%, #DD6F0E 100%);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    box-shadow: 0 40px 80px -30px rgba(244,137,36,.55);
+  }
+  .hero-visual .hex-blue {
+    width: 56%; height: 56%;
+    bottom: 4%; left: 0;
+    background: rgba(255,255,255,.06);
+    border: 1.5px solid rgba(255,255,255,.22);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .hero-visual .hex-mini {
+    width: 22%; height: 22%;
+    top: 14%; left: -4%;
+    background: var(--white);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,.25);
+    display: grid; place-items: center;
+    color: var(--navy);
+  }
+  .hero-visual .hex-mini svg { width: 38%; height: 38%; }
+
+  .hero-visual .badge {
+    position: absolute;
+    bottom: 10%;
+    right: -6%;
+    background: var(--white);
+    color: var(--navy-ink);
+    padding: 16px 22px 16px 18px;
+    border-radius: 16px;
+    box-shadow: 0 30px 60px -22px rgba(0,0,0,.35), 0 4px 12px -4px rgba(0,0,0,.1);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .hero-visual .badge .num {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--orange);
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .hero-visual .badge .lbl {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.15;
+  }
+  .hero-visual .badge .lbl small {
+    font-size: 11px;
+    color: var(--ink-mid);
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+
+  /* Decorative dot pattern + smooth fade */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.10) 1.2px, transparent 1.8px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 80% 30%, #000 30%, transparent 70%);
+            mask-image: radial-gradient(ellipse 70% 60% at 80% 30%, #000 30%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(180deg, transparent, var(--bg));
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hero-grid { position: relative; z-index: 1; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 64px 0 80px; gap: 56px; }
+    .hero-visual { max-width: 360px; margin: 0 auto; }
+    .hero-visual .badge { right: 0; }
+  }
+
+  /* ═══════════════════════════════════════
+     SECTIONS — generic
+  ═══════════════════════════════════════ */
+  section { padding: 96px 0; position: relative; }
+  @media (max-width: 700px) { section { padding: 72px 0; } }
+
+  .eyebrow {
+    color: var(--orange);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .eyebrow .bar {
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--orange);
+    margin-right: 14px;
+  }
+
+  .section-title {
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -.025em;
+    color: var(--navy-ink);
+    margin-bottom: 22px;
+  }
+  .section-head.center .section-title { max-width: 22ch; margin-left: auto; margin-right: auto; }
+  .section-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--orange);
+    letter-spacing: 0;
+  }
+  .section-lede {
+    font-size: 17px;
+    color: var(--ink-mid);
+    max-width: 640px;
+    line-height: 1.65;
+  }
+  .section-head { margin-bottom: 64px; }
+  .section-head.center { text-align: center; }
+  .section-head.center .section-lede { margin: 0 auto; }
+
+  /* ═══════════════════════════════════════
+     WHY THIS FORUM
+  ═══════════════════════════════════════ */
+  .why {
+    background: var(--bg);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .why p { font-size: 16.5px; color: var(--ink-mid); margin-bottom: 16px; line-height: 1.7; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .stat {
+    position: relative;
+    padding: 32px 24px 26px;
+    border-radius: var(--r-md);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    text-align: center;
+    overflow: hidden;
+    transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s;
+  }
+  .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .stat.accent {
+    background: linear-gradient(155deg, #FFAC5E 0%, #F48924 60%, #DD6F0E 100%);
+    box-shadow: 0 24px 50px -22px rgba(244,137,36,.55);
+  }
+  .stat.accent { color: var(--white); border-color: transparent; }
+  .stat.accent .stat-label { color: rgba(255,255,255,.92); }
+  .stat-num {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 56px);
+    line-height: 1;
+    color: var(--navy-ink);
+    letter-spacing: -.025em;
+  }
+  .stat.accent .stat-num { color: var(--white); }
+  .stat-label {
+    font-size: 13.5px;
+    color: var(--ink-mid);
+    margin-top: 12px;
+    line-height: 1.45;
+  }
+  .stat .hex-bg {
+    position: absolute;
+    top: -10px; right: -10px;
+    width: 60px; height: 60px;
+    background: var(--blue-tint);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    z-index: 0;
+  }
+  .stat.accent .hex-bg { background: rgba(255,255,255,.18); }
+  .stat > * { position: relative; z-index: 1; }
+
+  @media (max-width: 880px) {
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ═══════════════════════════════════════
+     MISSION / AMBITION
+  ═══════════════════════════════════════ */
+  .mission {
+    background: var(--white);
+  }
+  .mission-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .m-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 32px 26px;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .m-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(244,137,36,.4);
+  }
+  .m-card-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(155deg, #FFAC5E 0%, #F48924 70%, #DD6F0E 100%);
+    color: var(--white);
+    border-radius: 14px;
+    display: grid; place-items: center;
+    margin-bottom: 24px;
+    box-shadow: 0 14px 24px -10px rgba(244,137,36,.5);
+    transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .m-card:hover .m-card-icon { transform: rotate(-8deg) scale(1.06); }
+  .m-card-icon svg { width: 26px; height: 26px; }
+  .m-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy-ink);
+    margin-bottom: 10px;
+  }
+  .m-card p { font-size: 14.5px; color: var(--ink-mid); line-height: 1.65; }
+
+  @media (max-width: 960px) { .mission-cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .mission-cards { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     FORUM IN BRIEF
+  ═══════════════════════════════════════ */
+  .brief { background: var(--bg); }
+  .brief-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .brief-donut {
+    position: relative;
+    aspect-ratio: 1/1;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+  .brief-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+  }
+  .brief-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    font-size: 15px;
+    color: var(--navy-ink);
+    font-weight: 500;
+    line-height: 1.4;
+    transition: transform .22s cubic-bezier(.2,.7,.2,1), border-color .22s, box-shadow .22s;
+  }
+  .brief-list li:hover {
+    transform: translateX(6px);
+    border-color: rgba(244,137,36,.45);
+    box-shadow: var(--shadow);
+  }
+  .brief-list li .chev {
+    width: 28px; height: 28px;
+    background: var(--orange);
+    color: var(--white);
+    border-radius: 6px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .brief-list li .chev svg { width: 14px; height: 14px; }
+
+  @media (max-width: 900px) { .brief-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+  /* ═══════════════════════════════════════
+     PROGRAM OVERVIEW
+  ═══════════════════════════════════════ */
+  .program {
+    background: var(--white);
+  }
+  .program-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .p-card {
+    background: var(--bg);
+    border-radius: var(--r-md);
+    padding: 36px 32px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .p-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .p-card-num {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    color: rgba(22,87,141,.08);
+    line-height: 1;
+    position: absolute;
+    top: 20px; right: 24px;
+    letter-spacing: -.04em;
+  }
+  .p-card h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--navy-ink);
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .p-card p { color: var(--ink-mid); font-size: 15px; line-height: 1.68; position: relative; z-index: 1; }
+  .p-card-special {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--white);
+    border-color: transparent;
+  }
+  .p-card-special h3 { color: var(--white); }
+  .p-card-special p { color: rgba(255,255,255,.82); }
+  .p-card-special .p-card-num { color: rgba(255,255,255,.12); }
+  .p-card-special::after {
+    content: "";
+    position: absolute;
+    width: 160px; height: 160px;
+    background: var(--orange);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    bottom: -80px; right: -60px;
+    opacity: .35;
+  }
+  @media (max-width: 720px) { .program-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     PANELS
+  ═══════════════════════════════════════ */
+  .panels {
+    background:
+      radial-gradient(800px 500px at 90% 0%, rgba(244,137,36,.12), transparent 60%),
+      linear-gradient(180deg, #0F3F69 0%, #16578D 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .panels::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 0%, transparent 70%);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 0%, transparent 70%);
+    opacity: .35;
+    pointer-events: none;
+  }
+  .panels .container { position: relative; z-index: 1; }
+  .panels .section-title { color: var(--white); }
+  .panels .section-lede { color: rgba(255,255,255,.78); }
+  .panels .eyebrow { color: var(--orange-soft); }
+  .panels .eyebrow .bar { background: var(--orange-soft); }
+  .panels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .panel-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--r-md);
+    padding: 36px 30px;
+    transition: background .2s, border-color .2s, transform .25s;
+    position: relative;
+  }
+  .panel-card:hover {
+    background: rgba(255,255,255,.07);
+    border-color: rgba(255,172,94,.45);
+    transform: translateY(-4px);
+  }
+  .panel-card .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 18px;
+  }
+  .panel-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 14px;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+  }
+  .panel-card p { color: rgba(255,255,255,.74); font-size: 14.5px; line-height: 1.65; }
+
+  @media (max-width: 880px) { .panels-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     WORKSHOPS
+  ═══════════════════════════════════════ */
+  .workshops { background: var(--white); }
+  .workshop-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .chip {
+    background: var(--bg);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 14px 22px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--navy-ink);
+    transition: background .15s, border-color .15s, transform .15s, color .15s;
+    cursor: default;
+  }
+  .chip:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+  .chip.special {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+  .chip.special:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
+
+  /* ═══════════════════════════════════════
+     AUDIENCE
+  ═══════════════════════════════════════ */
+  .audience { background: var(--bg); }
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .aud-card {
+    background: var(--white);
+    border-radius: var(--r-md);
+    padding: 24px 22px;
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .aud-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .aud-icon {
+    width: 44px; height: 44px;
+    background: var(--blue-tint);
+    color: var(--navy);
+    border-radius: 12px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .aud-icon svg { width: 22px; height: 22px; }
+  .aud-card h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy-ink);
+    line-height: 1.3;
+  }
+  @media (max-width: 880px) { .audience-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .audience-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     DIGITAL PLATFORM
+  ═══════════════════════════════════════ */
+  .platform { background: var(--white); }
+  .platform-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--white);
+    border-radius: 28px;
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .platform-card::before {
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: var(--orange);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    opacity: .25;
+  }
+  .platform-card::after {
+    content: "";
+    position: absolute;
+    bottom: -100px; left: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,.05);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .platform-card .section-title { color: var(--white); margin-bottom: 18px; position: relative; z-index: 1; }
+  .platform-card p { color: rgba(255,255,255,.84); margin-bottom: 26px; font-size: 16px; line-height: 1.65; position: relative; z-index: 1; }
+  .platform-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 22px;
+    list-style: none;
+    margin-bottom: 30px;
+    position: relative; z-index: 1;
+  }
+  .platform-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14.5px;
+    color: rgba(255,255,255,.92);
+  }
+  .platform-features li::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--orange);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .platform-mock {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(155deg, #FFAC5E 0%, #F48924 60%, #DD6F0E 100%);
+    border-radius: 24px;
+    aspect-ratio: 4/3.4;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.18);
+    overflow: hidden;
+  }
+  .platform-mock::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.10) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 100%);
+    pointer-events: none;
+  }
+  .platform-search {
+    background: var(--white);
+    color: var(--navy-ink);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,.3);
+    position: relative;
+    z-index: 2;
+  }
+  .platform-search .url { color: var(--ink-mid); font-weight: 500; }
+  .platform-search .url b { color: var(--navy-ink); font-weight: 700; }
+  .platform-search svg { width: 16px; height: 16px; color: var(--ink-mid); margin-left: auto; }
+
+  .mock-tabs {
+    display: flex;
+    gap: 6px;
+    position: relative; z-index: 2;
+    flex-wrap: wrap;
+  }
+  .mock-tab {
+    padding: 7px 12px;
+    background: rgba(255,255,255,.18);
+    color: rgba(255,255,255,.85);
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 600;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+  .mock-tab.active { background: var(--white); color: var(--navy-ink); }
+
+  .mock-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    position: relative; z-index: 2;
+  }
+  .mock-tile {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 14px 16px;
+    box-shadow: 0 12px 24px -14px rgba(0,0,0,.25);
+  }
+  .mock-tile .ico {
+    width: 28px; height: 28px;
+    background: var(--blue-tint);
+    color: var(--navy);
+    border-radius: 8px;
+    display: grid; place-items: center;
+    margin-bottom: 10px;
+  }
+  .mock-tile .ico svg { width: 14px; height: 14px; }
+  .mock-tile .ttl {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--navy-ink);
+    margin-bottom: 2px;
+    letter-spacing: -.01em;
+  }
+  .mock-tile .sub { font-size: 10.5px; color: var(--ink-mid); line-height: 1.3; }
+  .mock-tile.accent { background: var(--navy); color: var(--white); }
+  .mock-tile.accent .ttl { color: var(--white); }
+  .mock-tile.accent .sub { color: rgba(255,255,255,.7); }
+  .mock-tile.accent .ico { background: rgba(255,255,255,.12); color: var(--orange-soft); }
+
+  @media (max-width: 900px) {
+    .platform-card { grid-template-columns: 1fr; padding: 48px 32px; gap: 36px; }
+  }
+
+  /* ═══════════════════════════════════════
+     ORGANIZERS
+  ═══════════════════════════════════════ */
+  .organizers { background: var(--bg); }
+  .org-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .org-card {
+    background: var(--white);
+    border-radius: var(--r-lg);
+    padding: 44px 40px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .org-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .org-logo {
+    width: 64px; height: 64px;
+    background: var(--blue-tint);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    color: var(--navy);
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 24px;
+  }
+  .org-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy-ink);
+    margin-bottom: 16px;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .org-card p { font-size: 15px; color: var(--ink-mid); line-height: 1.68; margin-bottom: 14px; }
+  .org-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .org-pill {
+    background: var(--orange-tint);
+    color: var(--orange);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .org-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .org-stats div { font-size: 13px; color: var(--ink-mid); }
+  .org-stats strong { display: block; font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.1; }
+
+  @media (max-width: 820px) { .org-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     PARTNERS
+  ═══════════════════════════════════════ */
+  .partners { background: var(--white); }
+  .partner-label {
+    text-align: center;
+    color: var(--ink-mid);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .partner-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .partner-logo {
+    aspect-ratio: 2.2/1;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--navy-ink);
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: .005em;
+    padding: 0 18px;
+    transition: background .22s, color .22s, transform .22s, border-color .22s, box-shadow .22s;
+    text-align: center;
+  }
+  .partner-logo .p-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--blue-tint);
+    color: var(--navy);
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    flex-shrink: 0;
+    transition: background .22s, color .22s;
+  }
+  .partner-logo:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 32px -18px rgba(22,87,141,.5);
+  }
+  .partner-logo:hover .p-mark { background: var(--orange); color: var(--white); }
+  .partner-logo.cta { background: var(--orange); color: var(--white); border-color: var(--orange); }
+  .partner-logo.cta:hover { background: #ff9a36; border-color: #ff9a36; }
+  .partner-logo.cta .p-mark { background: rgba(255,255,255,.22); color: var(--white); }
+  @media (max-width: 880px) { .partner-row { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 520px) {
+    .partner-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .partner-logo { aspect-ratio: 2.6/1; padding: 0 12px; font-size: 12px; gap: 8px; }
+    .partner-logo .p-mark { width: 24px; height: 24px; font-size: 10px; }
+  }
+
+  /* ═══════════════════════════════════════
+     REGISTRATION CTA
+  ═══════════════════════════════════════ */
+  .register {
+    background:
+      radial-gradient(900px 600px at 10% 0%, rgba(244,137,36,.16), transparent 60%),
+      linear-gradient(180deg, #16578D 0%, #0F3F69 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .register::before {
+    content: "";
+    position: absolute;
+    top: -100px; left: -80px;
+    width: 320px; height: 320px;
+    background: var(--orange);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    opacity: .18;
+  }
+  .register::after {
+    content: "";
+    position: absolute;
+    bottom: -120px; right: -100px;
+    width: 360px; height: 360px;
+    background: rgba(255,255,255,.04);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .register .container { position: relative; z-index: 1; }
+  .register-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .register .section-title { color: var(--white); }
+  .register p { color: rgba(255,255,255,.85); font-size: 16.5px; line-height: 1.65; margin-bottom: 32px; max-width: 540px; }
+  .register-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .register-details {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: var(--r-lg);
+    padding: 36px 32px;
+    backdrop-filter: blur(8px);
+  }
+  .reg-detail {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .reg-detail:last-child { border-bottom: 0; }
+  .reg-detail .ic {
+    width: 36px; height: 36px;
+    background: var(--orange);
+    border-radius: 10px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .reg-detail .ic svg { width: 18px; height: 18px; color: var(--white); }
+  .reg-detail .lbl { font-size: 12px; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+  .reg-detail .val { font-size: 15.5px; font-weight: 600; color: var(--white); margin-top: 2px; }
+
+  @media (max-width: 880px) { .register-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     FAQ
+  ═══════════════════════════════════════ */
+  .faq { background: var(--bg); }
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .faq-item[open] {
+    border-color: rgba(244,137,36,.45);
+    box-shadow: var(--shadow);
+  }
+  .faq-item summary {
+    padding: 24px 26px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy-ink);
+    line-height: 1.4;
+    transition: background .2s, color .2s;
+  }
+  .faq-item:hover summary { color: var(--navy); background: rgba(22,87,141,.02); }
+  .faq-item[open] summary { color: var(--navy); }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after {
+    content: "";
+    width: 28px; height: 28px;
+    background: var(--blue-tint);
+    border-radius: 8px;
+    flex-shrink: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2316578D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='12' y1='5' x2='12' y2='19'/><line x1='5' y1='12' x2='19' y2='12'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform .25s, background .25s;
+  }
+  .faq-item[open] summary::after {
+    background-color: var(--orange);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><line x1='5' y1='12' x2='19' y2='12'/></svg>");
+    transform: rotate(180deg);
+  }
+  .faq-item .ans {
+    padding: 0 24px 24px;
+    font-size: 15.5px;
+    color: var(--ink-mid);
+    line-height: 1.68;
+  }
+  .faq-item .ans a { color: var(--navy); font-weight: 600; border-bottom: 1.5px solid var(--orange); }
+
+  /* ═══════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════ */
+  footer {
+    background: var(--navy-ink);
+    color: rgba(255,255,255,.78);
+    padding: 72px 0 32px;
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .foot-brand { display: flex; align-items: center; gap: 12px; color: var(--white); font-weight: 800; margin-bottom: 18px; font-size: 16px; }
+  .foot-brand-mark {
+    width: 38px; height: 38px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .brand-mark img, .foot-brand-mark img { display: block; width: 100%; height: 100%; }
+  .foot-col h5 {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .foot-col p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.7); margin-bottom: 14px; }
+  .foot-col ul { list-style: none; }
+  .foot-col li { margin-bottom: 10px; font-size: 14px; }
+  .foot-col a { color: rgba(255,255,255,.78); transition: color .15s; }
+  .foot-col a:hover { color: var(--orange-soft); }
+  .foot-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: rgba(255,255,255,.78);
+  }
+  .foot-row svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 3px; color: var(--orange-soft); }
+  .foot-bar {
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: rgba(255,255,255,.55);
+  }
+  @media (max-width: 920px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .foot-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     AGENDA (day timeline · navy board)
+  ═══════════════════════════════════════ */
+  .agenda {
+    background:
+      radial-gradient(800px 520px at 12% 0%, rgba(244,137,36,.13), transparent 60%),
+      linear-gradient(180deg, #16578D 0%, #0F3F69 100%);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .agenda::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.08) 1px, transparent 1.4px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 70% 40%, #000 0%, transparent 70%);
+            mask-image: radial-gradient(ellipse 75% 65% at 70% 40%, #000 0%, transparent 70%);
+    opacity: .3;
+    pointer-events: none;
+  }
+  .agenda .container { position: relative; z-index: 1; }
+  .agenda .section-title { color: var(--white); }
+  .agenda .section-lede { color: rgba(255,255,255,.78); }
+  .agenda .eyebrow { color: var(--orange-soft); }
+  .agenda .eyebrow .bar { background: var(--orange-soft); }
+
+  .agenda-list {
+    list-style: none;
+    max-width: 880px;
+  }
+  .agenda-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 28px;
+    padding: 24px 0;
+    border-top: 1px solid rgba(255,255,255,.12);
+    align-items: start;
+    transition: padding-left .2s ease;
+  }
+  .agenda-row:first-child { border-top: 0; }
+  .agenda-row:hover { padding-left: 6px; }
+  .agenda-time {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    color: var(--orange-soft);
+    letter-spacing: -.01em;
+    padding-top: 2px;
+    white-space: nowrap;
+  }
+  .agenda-body h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin: 10px 0 7px;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .agenda-body p {
+    font-size: 14px;
+    color: rgba(255,255,255,.7);
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+  .agenda-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.16);
+  }
+  .agenda-tag::before {
+    content: "";
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .t-key   { color: #FFD18A; }
+  .t-panel { color: var(--orange-soft); }
+  .t-atel  { color: #8FCBF2; }
+  .t-pause { color: rgba(255,255,255,.6); }
+
+  .provisional {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 18px;
+    color: var(--ink-mid);
+  }
+  .provisional svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .agenda .provisional { color: rgba(255,255,255,.62); }
+
+  @media (max-width: 600px) {
+    .agenda-row { grid-template-columns: 1fr; gap: 6px; }
+    .agenda-time { font-size: 16px; }
+  }
+
+  /* ═══════════════════════════════════════
+     EXPOSANTS (forum-day exhibitors)
+  ═══════════════════════════════════════ */
+  .exposants { background: var(--white); }
+  .expo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--orange-tint);
+    color: #B5630C;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: .01em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    margin-top: 18px;
+  }
+  .expo-badge svg { width: 16px; height: 16px; }
+  .expo-group { margin-top: 40px; }
+  .expo-cat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 18px;
+  }
+  .expo-cat::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .exposants-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .expo-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 18px 18px;
+    transition: background .22s, border-color .22s, transform .22s, box-shadow .22s;
+  }
+  .expo-logo .e-mark {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--orange);
+    display: grid; place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    flex-shrink: 0;
+    transition: background .22s, color .22s, border-color .22s;
+  }
+  .expo-logo .e-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy-ink);
+    line-height: 1.3;
+  }
+  .expo-logo:hover {
+    background: var(--white);
+    border-color: rgba(244,137,36,.45);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .expo-logo:hover .e-mark { background: var(--orange); color: var(--white); border-color: var(--orange); }
+  @media (max-width: 880px) { .exposants-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .exposants-grid { grid-template-columns: 1fr; } }
+
+  /* ═══════════════════════════════════════
+     ROADMAP · BIENTÔT DISPONIBLE (Phase 2)
+  ═══════════════════════════════════════ */
+  .roadmap { background: var(--white); }
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .r-card {
+    position: relative;
+    background: var(--bg);
+    border: 1.5px dashed var(--line-strong);
+    border-radius: var(--r-md);
+    padding: 30px 26px;
+    transition: transform .25s, border-color .25s, background .25s;
+  }
+  .r-card:hover { transform: translateY(-4px); border-color: rgba(244,137,36,.5); background: var(--white); }
+  .r-badge {
+    position: absolute;
+    top: 22px; right: 22px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: var(--orange-tint);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .r-icon {
+    width: 50px; height: 50px;
+    background: var(--blue-tint);
+    color: var(--navy);
+    border-radius: 13px;
+    display: grid; place-items: center;
+    margin-bottom: 20px;
+  }
+  .r-icon svg { width: 24px; height: 24px; }
+  .r-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy-ink);
+    margin-bottom: 9px;
+    letter-spacing: -.01em;
+    padding-right: 70px;
+  }
+  .r-card p { font-size: 14px; color: var(--ink-mid); line-height: 1.62; }
+  @media (max-width: 880px) { .roadmap-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .roadmap-grid { grid-template-columns: 1fr; } .r-card h3 { padding-right: 64px; } }
+
+  /* ═══════════════════════════════════════
+     UTILITY · MOTION
+  ═══════════════════════════════════════ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .55s cubic-bezier(.2,.7,.2,1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .hero-visual { animation: none; }
+    .hero-eyebrow .dot { animation: none; }
+  }
+
+  ::selection { background: var(--orange); color: var(--white); }
+  ::-moz-selection { background: var(--orange); color: var(--white); }
+
+  html { scroll-padding-top: calc(var(--nav-h) + 16px); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     ANNOUNCEMENT BAR
+═══════════════════════════════════════ -->
+<div class="announce">
+  <span><strong>Réservations ouvertes</strong>jusqu'au 25 mai 2026</span>
+  <span class="sep">·</span>
+  <span class="hide-sm">Format hybride — sur le campus ou en ligne, partout en Haïti</span>
+</div>
+
+<!-- ═══════════════════════════════════════
+     NAV
+═══════════════════════════════════════ -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">
+        <img src="assets/logo.svg" alt="Logo FOP 2026" width="36" height="36" />
+      </span>
+      <span class="brand-text">
+        FOP 2026
+        <small>FASLG × Mapou Lab</small>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">À propos</a></li>
+      <li><a href="#program">Programme</a></li>
+      <li><a href="#agenda">Agenda</a></li>
+      <li><a href="#exposants">Exposants</a></li>
+      <li><a href="#platform">Plateforme</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#register" class="nav-cta">Réserver ma place</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          30 mai 2026 · Institution Saint-Louis de Gonzague · Format hybride
+        </div>
+        <h1>
+          Forum d'Orientation Professionnelle
+          <span class="accent">Comprendre. Choisir. Réussir.</span>
+        </h1>
+        <p class="hero-sub">
+          Une journée nationale d'orientation qui réunit élèves, universités, écoles professionnelles et professionnels autour d'un objectif clair&nbsp;: aider les jeunes haïtiens à mieux comprendre les parcours académiques, les métiers d'avenir et les opportunités qui peuvent guider leur futur.
+        </p>
+        <div class="hero-ctas">
+          <a href="#register" class="btn btn-primary">
+            Réserver ma place
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#program" class="btn btn-ghost">Découvrir le programme</a>
+        </div>
+        <div class="hero-facts">
+          <div><strong>30 mai</strong> 2026</div>
+          <div><strong>9h — 17h</strong> Journée complète</div>
+          <div><strong>ISLG</strong> Delmas 31, 33</div>
+          <div><strong>Hybride</strong> Présentiel + en ligne</div>
+          <div><strong>NS1 — NS4</strong> Élèves du secondaire</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hex-orange"></div>
+        <div class="hex-blue"></div>
+        <div class="hex-mini" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="badge">
+          <span class="num">15K+</span>
+          <span class="lbl">
+            <span style="color: var(--navy-ink); font-weight: 700;">Élèves ciblés</span>
+            <small>à travers le pays</small>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     WHY THIS FORUM
+═══════════════════════════════════════ -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="why-grid">
+      <div>
+        <span class="eyebrow"><span class="bar"></span>Pourquoi ce forum</span>
+        <h2 class="section-title">Mieux préparer les jeunes aux <em>réalités du monde de demain.</em></h2>
+        <p>
+          Le monde professionnel change rapidement. Les compétences évoluent, de nouveaux métiers apparaissent, les parcours deviennent moins linéaires, et les jeunes doivent apprendre à s'orienter avec plus de lucidité.
+        </p>
+        <p>
+          Le Forum d'Orientation Professionnelle 2026 part d'une conviction simple&nbsp;: les jeunes doivent être mieux informés, mieux accompagnés et mieux connectés pour faire des choix éclairés sur leur avenir.
+        </p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="hex-bg"></span>
+          <div class="stat-num">37,5%</div>
+          <div class="stat-label">des jeunes haïtiens sont au chômage</div>
+        </div>
+        <div class="stat accent">
+          <span class="hex-bg"></span>
+          <div class="stat-num">44%</div>
+          <div class="stat-label">des compétences actuelles seront transformées d'ici 2028</div>
+        </div>
+        <div class="stat">
+          <span class="hex-bg"></span>
+          <div class="stat-num">15K<span style="font-size:.6em">+</span></div>
+          <div class="stat-label">élèves ciblés à travers le format hybride</div>
+        </div>
+        <div class="stat">
+          <span class="hex-bg"></span>
+          <div class="stat-num">30<span style="font-size:.6em">+</span></div>
+          <div class="stat-label">universités, écoles et institutions attendues</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     MISSION / AMBITION
+═══════════════════════════════════════ -->
+<section class="mission">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Notre ambition</span>
+      <h2 class="section-title">Une plateforme nationale capable <em>d'informer, connecter, inspirer et accompagner.</em></h2>
+      <p class="section-lede">Le FOP 2026 veut créer un espace national d'orientation tourné vers la jeunesse, l'éducation et le développement du pays.</p>
+    </div>
+    <div class="mission-cards">
+      <div class="m-card">
+        <div class="m-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Informer</h3>
+        <p>Aider les élèves du secondaire à comprendre les parcours académiques, les filières disponibles et les possibilités professionnelles qui s'offrent à eux.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="7" r="3"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </div>
+        <h3>Connecter</h3>
+        <p>Créer des échanges directs entre les jeunes et des professionnels de différents secteurs pour rendre les métiers plus concrets et accessibles.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+        </div>
+        <h3>Inspirer</h3>
+        <p>Encourager le leadership, l'innovation, l'entrepreneuriat et l'ambition chez les jeunes à travers des exemples et des parcours concrets.</p>
+      </div>
+      <div class="m-card">
+        <div class="m-card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3>Accompagner</h3>
+        <p>Mettre à disposition des élèves des ressources humaines et matérielles utiles pour les aider à faire des choix plus éclairés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FORUM IN BRIEF
+═══════════════════════════════════════ -->
+<section class="brief">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Le forum en bref</span>
+      <h2 class="section-title">Une journée complète <em>d'orientation, de rencontres et de découvertes.</em></h2>
+    </div>
+    <div class="brief-grid">
+      <div class="brief-donut">
+        <!-- Donut chart -->
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#ECF5FB" stroke-width="34"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#16578D" stroke-width="34"
+            stroke-dasharray="125 502" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#F48924" stroke-width="34"
+            stroke-dasharray="135 502" stroke-dashoffset="-125" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#FFAC5E" stroke-width="34"
+            stroke-dasharray="120 502" stroke-dashoffset="-260" transform="rotate(-90 100 100)"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="#243B55" stroke-width="34"
+            stroke-dasharray="122 502" stroke-dashoffset="-380" transform="rotate(-90 100 100)"/>
+          <text x="100" y="95" text-anchor="middle" font-family="Poppins" font-weight="800" font-size="32" fill="#243B55">15+</text>
+          <text x="100" y="118" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="11" fill="#5b6478">SESSIONS</text>
+        </svg>
+      </div>
+      <ul class="brief-list">
+        <li><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>Organisation hybride — présentiel et virtuel</li>
+        <li><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>Au moins 30 universités, écoles professionnelles et institutions</li>
+        <li><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>Au moins 15 sessions — ateliers, conférences et partages d'expérience</li>
+        <li><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>3 panels-conférences sur les métiers et les carrières d'avenir</li>
+        <li><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>1 atelier spécial dédié à l'intelligence artificielle</li>
+        <li><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>Plusieurs milliers d'élèves attendus à travers le pays</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PROGRAM OVERVIEW
+═══════════════════════════════════════ -->
+<section class="program" id="program">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Programme</span>
+      <h2 class="section-title">Ce que les participants <em>vont découvrir.</em></h2>
+      <p class="section-lede">Le programme est pensé pour aider les élèves à passer d'une idée vague de leur avenir à une meilleure compréhension des options qui existent réellement.</p>
+    </div>
+    <div class="program-grid">
+      <div class="p-card">
+        <div class="p-card-num">01</div>
+        <h3>Panels et conférences</h3>
+        <p>Des discussions avec des professionnels, experts et acteurs du terrain pour mieux comprendre les carrières d'avenir, les secteurs stratégiques et les compétences nécessaires au développement d'Haïti.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-card-num">02</div>
+        <h3>Ateliers thématiques</h3>
+        <p>Des ateliers pratiques autour de l'orientation, des soft skills, du leadership, du numérique, du freelancing, du développement personnel et de l'avenir professionnel.</p>
+      </div>
+      <div class="p-card">
+        <div class="p-card-num">03</div>
+        <h3>Kiosques et institutions</h3>
+        <p>Des espaces de rencontre avec des universités, écoles professionnelles et partenaires pour découvrir des filières, poser des questions et collecter des informations utiles.</p>
+      </div>
+      <div class="p-card p-card-special">
+        <div class="p-card-num">04</div>
+        <h3>Atelier spécial — Intelligence artificielle</h3>
+        <p>Une introduction à l'IA pour aider les jeunes à comprendre l'impact de cette technologie sur les métiers, les compétences et les opportunités de demain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PANELS
+═══════════════════════════════════════ -->
+<section class="panels" id="panels">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow"><span class="bar"></span>Panels et conférences</span>
+      <h2 class="section-title">Trois conversations <em>qui dessinent l'avenir.</em></h2>
+      <p class="section-lede">Des panels qui mettent en dialogue professionnels, institutions et jeunes autour des grandes questions qui façonnent l'orientation et le futur d'Haïti.</p>
+    </div>
+    <div class="panels-grid">
+      <div class="panel-card">
+        <span class="badge">Panel 01</span>
+        <h3>Carrières d'avenir en Haïti</h3>
+        <p>Explorer les secteurs, métiers et opportunités qui peuvent structurer l'avenir professionnel des jeunes en Haïti.</p>
+      </div>
+      <div class="panel-card">
+        <span class="badge">Panel 02</span>
+        <h3>Métiers stratégiques pour le développement national</h3>
+        <p>Une discussion sur les métiers essentiels à la construction du pays, à la modernisation des institutions et à la transformation économique et sociale.</p>
+      </div>
+      <div class="panel-card">
+        <span class="badge">Panel 03</span>
+        <h3>Vers Haïti Chérie</h3>
+        <p>Un espace de réflexion sur la contribution des jeunes, des institutions et des professionnels à une vision plus ambitieuse du futur d'Haïti.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     WORKSHOPS
+═══════════════════════════════════════ -->
+<section class="workshops">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Ateliers thématiques</span>
+      <h2 class="section-title">Des ateliers pratiques pour <em>développer les bons réflexes.</em></h2>
+      <p class="section-lede">Les ateliers permettront aux participants de développer une meilleure compréhension des compétences, attitudes et outils nécessaires pour construire leur avenir.</p>
+    </div>
+    <div class="workshop-chips">
+      <span class="chip">Orientation</span>
+      <span class="chip">Soft skills</span>
+      <span class="chip">Leadership</span>
+      <span class="chip">Numérique</span>
+      <span class="chip">Freelancing</span>
+      <span class="chip">Développement personnel</span>
+      <span class="chip">Avenir professionnel</span>
+      <span class="chip special">★ Introduction à l'IA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     AGENDA · day timeline
+═══════════════════════════════════════ -->
+<section class="agenda" id="agenda">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Agenda</span>
+      <h2 class="section-title">Le déroulé de la journée, <em>de 9h à 17h.</em></h2>
+      <p class="section-lede">Une journée rythmée par des panels, des ateliers et des temps d'échange avec les exposants. Voici le déroulé prévu — pensé pour que chaque élève en tire le maximum.</p>
+      <p class="provisional">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Programme provisoire — susceptible d'évoluer d'ici le forum.
+      </p>
+    </div>
+    <ul class="agenda-list">
+      <li class="agenda-row">
+        <div class="agenda-time">09:00</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-key">Accueil</span>
+          <h3>Accueil & enregistrement</h3>
+          <p>Ouverture des portes, remise des badges et café d'accueil.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">09:30</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-key">Ouverture</span>
+          <h3>Cérémonie d'ouverture</h3>
+          <p>Mot de bienvenue de la FASLG et de Mapou Lab, et présentation de la journée.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">10:00</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-panel">Panel</span>
+          <h3>Panel 1 · Carrières d'avenir en Haïti</h3>
+          <p>Secteurs, métiers et opportunités qui peuvent structurer l'avenir professionnel des jeunes.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">11:00</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-atel">Ateliers</span>
+          <h3>Ateliers thématiques · 1<sup>re</sup> vague</h3>
+          <p>Orientation, soft skills, leadership et numérique — au choix selon les centres d'intérêt.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">12:00</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-pause">Pause</span>
+          <h3>Pause déjeuner & visite des kiosques</h3>
+          <p>Rencontres avec les exposants, découverte des filières et networking.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">13:30</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-panel">Panel</span>
+          <h3>Panel 2 · Métiers stratégiques pour le développement national</h3>
+          <p>Les métiers essentiels à la construction du pays et à la transformation des institutions.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">14:30</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-atel">Atelier spécial</span>
+          <h3>Introduction à l'intelligence artificielle</h3>
+          <p>Comprendre l'impact de l'IA sur les métiers, les compétences et les opportunités de demain.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">15:30</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-panel">Panel</span>
+          <h3>Panel 3 · Vers Haïti Chérie</h3>
+          <p>La contribution des jeunes, des institutions et des professionnels à une vision plus ambitieuse du pays.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">16:30</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-atel">Ateliers</span>
+          <h3>Ateliers thématiques · 2<sup>e</sup> vague & kiosques</h3>
+          <p>Freelancing, développement personnel, avenir professionnel et derniers échanges avec les exposants.</p>
+        </div>
+      </li>
+      <li class="agenda-row">
+        <div class="agenda-time">17:00</div>
+        <div class="agenda-body">
+          <span class="agenda-tag t-key">Clôture</span>
+          <h3>Clôture & mot de la fin</h3>
+          <p>Synthèse de la journée, remerciements et perspectives pour la suite.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     AUDIENCE
+═══════════════════════════════════════ -->
+<section class="audience">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>À qui s'adresse le forum</span>
+      <h2 class="section-title">Pour les jeunes <em>et tous ceux qui les accompagnent.</em></h2>
+      <p class="section-lede">Le forum cible en priorité les élèves du secondaire (NS1 à NS4), mais s'adresse aussi à toutes celles et ceux qui veulent contribuer à une meilleure orientation des jeunes en Haïti.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h4>Élèves du secondaire<br>(NS1 — NS4)</h4>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h4>Parents et familles</h4>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h4>Écoles et responsables pédagogiques</h4>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 0 1 .665 6.479A11.952 11.952 0 0 0 12 20.055a11.952 11.952 0 0 0-6.824-2.998 12.078 12.078 0 0 1 .665-6.479L12 14z"/></svg></div>
+        <h4>Universités et écoles professionnelles</h4>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h4>Institutions et partenaires</h4>
+      </div>
+      <div class="aud-card">
+        <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h4>Professionnels et intervenants</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     EXPOSANTS · forum-day exhibitors
+═══════════════════════════════════════ -->
+<section class="exposants" id="exposants">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Exposants</span>
+      <h2 class="section-title">Universités, écoles et institutions <em>réunies en un même lieu.</em></h2>
+      <p class="section-lede">Tout au long de la journée, les élèves visitent les kiosques pour découvrir les filières, poser leurs questions et collecter des informations sur les programmes, les conditions d'admission et les opportunités.</p>
+      <span class="expo-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+        30+ exposants attendus
+      </span>
+      <p class="provisional">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        Liste en cours de confirmation — exemples à titre indicatif.
+      </p>
+    </div>
+
+    <div class="expo-group">
+      <h4 class="expo-cat"><span>Universités</span></h4>
+      <div class="exposants-grid">
+        <div class="expo-logo"><span class="e-mark">FS</span><span class="e-name">Faculté des Sciences</span></div>
+        <div class="expo-logo"><span class="e-mark">EM</span><span class="e-name">École de Médecine</span></div>
+        <div class="expo-logo"><span class="e-mark">FD</span><span class="e-name">Faculté de Droit</span></div>
+        <div class="expo-logo"><span class="e-mark">PT</span><span class="e-name">École Polytechnique</span></div>
+        <div class="expo-logo"><span class="e-mark">SE</span><span class="e-name">Sciences Économiques</span></div>
+        <div class="expo-logo"><span class="e-mark">NS</span><span class="e-name">École Normale Supérieure</span></div>
+      </div>
+    </div>
+
+    <div class="expo-group">
+      <h4 class="expo-cat"><span>Écoles professionnelles</span></h4>
+      <div class="exposants-grid">
+        <div class="expo-logo"><span class="e-mark">FT</span><span class="e-name">Centre de Formation Technique</span></div>
+        <div class="expo-logo"><span class="e-mark">HÔ</span><span class="e-name">École Hôtelière</span></div>
+        <div class="expo-logo"><span class="e-mark">IN</span><span class="e-name">Institut du Numérique</span></div>
+        <div class="expo-logo"><span class="e-mark">BÂ</span><span class="e-name">Métiers du Bâtiment</span></div>
+        <div class="expo-logo"><span class="e-mark">AG</span><span class="e-name">Formation Agricole</span></div>
+      </div>
+    </div>
+
+    <div class="expo-group">
+      <h4 class="expo-cat"><span>Institutions & organismes</span></h4>
+      <div class="exposants-grid">
+        <div class="expo-logo"><span class="e-mark">ÉD</span><span class="e-name">Institution publique d'éducation</span></div>
+        <div class="expo-logo"><span class="e-mark">BO</span><span class="e-name">Programmes de bourses</span></div>
+        <div class="expo-logo"><span class="e-mark">CC</span><span class="e-name">Chambre de commerce</span></div>
+        <div class="expo-logo"><span class="e-mark">JE</span><span class="e-name">Organisations de jeunesse</span></div>
+        <div class="expo-logo"><span class="e-mark">IN</span><span class="e-name">Partenaires internationaux</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     DIGITAL PLATFORM
+═══════════════════════════════════════ -->
+<section class="platform" id="platform">
+  <div class="container">
+    <div class="platform-card">
+      <div>
+        <span class="eyebrow" style="color: var(--orange-soft);"><span class="bar" style="background: var(--orange-soft);"></span>Au-delà du forum</span>
+        <h2 class="section-title">Une plateforme numérique <em style="color: var(--orange-soft);">d'orientation.</em></h2>
+        <p>Le FOP 2026 ne se limite pas à une journée d'événement. La plateforme fophaiti.com rassemble des ressources utiles pour accompagner les jeunes dans leur processus d'orientation au quotidien.</p>
+        <ul class="platform-features">
+          <li>Orientation</li>
+          <li>Filières</li>
+          <li>Bourses</li>
+          <li>Universités</li>
+          <li>Ressources</li>
+          <li>Échanges professionnels</li>
+        </ul>
+        <a href="https://www.fophaiti.com" target="_blank" rel="noopener" class="btn btn-primary">
+          Explorer la plateforme
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+      <div class="platform-mock" aria-hidden="true">
+        <div class="platform-search">
+          <span class="url">www.<b>fophaiti.com</b></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div class="mock-tabs">
+          <span class="mock-tab active">Filières</span>
+          <span class="mock-tab">Bourses</span>
+          <span class="mock-tab">Universités</span>
+        </div>
+        <div class="mock-tiles">
+          <div class="mock-tile">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <div class="ttl">Sciences</div>
+            <div class="sub">142 programmes</div>
+          </div>
+          <div class="mock-tile">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></div>
+            <div class="ttl">Ingénierie</div>
+            <div class="sub">98 programmes</div>
+          </div>
+          <div class="mock-tile accent">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/></svg></div>
+            <div class="ttl">Bourses 2026</div>
+            <div class="sub">+24 nouvelles</div>
+          </div>
+          <div class="mock-tile">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg></div>
+            <div class="ttl">Événements</div>
+            <div class="sub">FOP 2026 · 30 mai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ROADMAP · Bientôt disponible (Phase 2)
+═══════════════════════════════════════ -->
+<section class="roadmap">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow"><span class="bar"></span>Prochaines étapes</span>
+      <h2 class="section-title">La plateforme s'enrichit <em>étape par étape.</em></h2>
+      <p class="section-lede">Après le forum, fophaiti.com continue de grandir. Voici les prochaines fonctionnalités pensées pour accompagner les jeunes au quotidien.</p>
+    </div>
+    <div class="roadmap-grid">
+      <div class="r-card">
+        <span class="r-badge">Bientôt</span>
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+        <h3>Répertoire des filières</h3>
+        <p>Pour 10 à 15 filières prioritaires : description, compétences requises, débouchés et niveau d'études.</p>
+      </div>
+      <div class="r-card">
+        <span class="r-badge">Bientôt</span>
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V9l6-4 6 4v12"/><path d="M10 21v-5h4v5"/></svg></div>
+        <h3>Répertoire des universités</h3>
+        <p>Établissements en Haïti et à l'international : programmes offerts, conditions d'admission et contacts.</p>
+      </div>
+      <div class="r-card">
+        <span class="r-badge">Bientôt</span>
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div>
+        <h3>Opportunités & bourses</h3>
+        <p>Bourses locales et programmes internationaux, avec conditions, descriptions et liens utiles.</p>
+      </div>
+      <div class="r-card">
+        <span class="r-badge">Bientôt</span>
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Test d'orientation</h3>
+        <p>Un quiz pour identifier son profil (analytique, créatif, social…) et recevoir des suggestions de filières.</p>
+      </div>
+      <div class="r-card">
+        <span class="r-badge">Bientôt</span>
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V18h6v-1.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg></div>
+        <h3>Conseils & ressources</h3>
+        <p>Des articles courts : comment choisir une filière, erreurs à éviter et conseils pratiques.</p>
+      </div>
+      <div class="r-card">
+        <span class="r-badge">Bientôt</span>
+        <div class="r-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Mentorat & échanges</h3>
+        <p>Un espace d'échange avec des professionnels et la possibilité de prendre rendez-vous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ORGANIZERS
+═══════════════════════════════════════ -->
+<section class="organizers">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow"><span class="bar"></span>Organisateurs</span>
+      <h2 class="section-title">Une initiative portée par <em>la FASLG et Mapou Lab.</em></h2>
+    </div>
+    <div class="org-grid">
+      <div class="org-card">
+        <div class="org-logo">FASLG</div>
+        <h3>Fondation des Anciens de l'Institution Saint-Louis de Gonzague</h3>
+        <p>Fondée en 1994, la Fondation des Anciens de l'ISLG rassemble d'anciens élèves engagés dans le renforcement des liens entre les promotions, le soutien à l'institution et le service à la communauté.</p>
+        <p>La FASLG œuvre à travers des initiatives liées à l'éducation, à l'orientation professionnelle, aux bourses, au développement d'infrastructures académiques et sportives, ainsi qu'à des actions communautaires.</p>
+        <div class="org-pills">
+          <span class="org-pill">Les Saint-Louisiens</span>
+          <span class="org-pill">L'Alma Mater</span>
+          <span class="org-pill">Service à la communauté</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-logo" style="background: var(--orange-tint); color: var(--orange);">M·L</div>
+        <h3>Mapou Lab</h3>
+        <p>Mapou Lab est un écosystème conçu pour autonomiser la relève en favorisant son épanouissement à travers une approche innovante et structurée.</p>
+        <p>Présent dans les 10 départements du pays, Mapou Lab concentre ses actions autour de trois piliers&nbsp;: le leadership, l'entrepreneuriat social et l'engagement social.</p>
+        <div class="org-pills">
+          <span class="org-pill">Leadership</span>
+          <span class="org-pill">Entrepreneuriat social</span>
+          <span class="org-pill">Engagement social</span>
+        </div>
+        <div class="org-stats">
+          <div><strong>19</strong>Universités membres</div>
+          <div><strong>50</strong>Étudiants ambassadeurs</div>
+          <div><strong>10/10</strong>Départements couverts</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     PARTNERS
+═══════════════════════════════════════ -->
+<section class="partners" id="partners">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow"><span class="bar"></span>Ils soutiennent l'initiative</span>
+      <h2 class="section-title">Partenaires et <em>institutions associées.</em></h2>
+      <p class="section-lede">Le FOP 2026 rassemble des institutions, partenaires et organisations engagés autour d'une même priorité&nbsp;: aider les jeunes à mieux préparer leur avenir.</p>
+    </div>
+    <div class="partner-row">
+      <div class="partner-logo"><span class="p-mark">M</span>MENFP</div>
+      <div class="partner-logo"><span class="p-mark">B</span>BRANA</div>
+      <div class="partner-logo"><span class="p-mark">I</span>IMAJ'iné</div>
+      <div class="partner-logo"><span class="p-mark">K</span>Konbit&nbsp;Compétences</div>
+      <div class="partner-logo"><span class="p-mark">M</span>Malta H</div>
+      <div class="partner-logo"><span class="p-mark">B</span>Belle Magazine</div>
+      <div class="partner-logo"><span class="p-mark">P</span>Photo&nbsp;Pro&nbsp;Studios</div>
+      <div class="partner-logo"><span class="p-mark">D</span>DJ Fit B</div>
+      <div class="partner-logo"><span class="p-mark">A</span>ADIH</div>
+      <a href="mailto:faslg33@gmail.com?subject=Partenariat%20FOP%202026" class="partner-logo cta"><span class="p-mark">+</span>Devenir partenaire</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     REGISTRATION
+═══════════════════════════════════════ -->
+<section class="register" id="register">
+  <div class="container">
+    <div class="register-grid">
+      <div>
+        <span class="eyebrow" style="color: var(--orange-soft);"><span class="bar" style="background: var(--orange-soft);"></span>Réservation</span>
+        <h2 class="section-title">Réservez votre place au <em style="color: var(--orange-soft);">FOP 2026.</em></h2>
+        <p>Participez à une journée d'échanges, de découvertes et d'orientation pour mieux comprendre les filières, les métiers et les opportunités qui peuvent guider votre avenir.</p>
+        <div class="register-ctas">
+          <a href="https://www.fophaiti.com" target="_blank" rel="noopener" class="btn btn-primary">
+            Réserver ma place
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#program" class="btn btn-ghost">Voir le programme</a>
+        </div>
+      </div>
+      <div class="register-details">
+        <div class="reg-detail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+          <div><div class="lbl">Date</div><div class="val">Samedi 30 mai 2026</div></div>
+        </div>
+        <div class="reg-detail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <div><div class="lbl">Horaire</div><div class="val">9h00 — 17h00</div></div>
+        </div>
+        <div class="reg-detail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><div class="lbl">Lieu</div><div class="val">Institution Saint-Louis de Gonzague<br><span style="font-weight:500; opacity:.78">Delmas 31, 33</span></div></div>
+        </div>
+        <div class="reg-detail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+          <div><div class="lbl">Format</div><div class="val">Hybride — présentiel + en ligne</div></div>
+        </div>
+        <div class="reg-detail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+          <div><div class="lbl">Public</div><div class="val">Élèves NS1 — NS4</div></div>
+        </div>
+        <div class="reg-detail">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+          <div><div class="lbl">Réservation</div><div class="val">Jusqu'au 25 mai 2026</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FAQ
+═══════════════════════════════════════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow"><span class="bar"></span>Questions fréquentes</span>
+      <h2 class="section-title">Tout ce qu'il faut <em>savoir.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>C'est quoi le Forum d'Orientation Professionnelle 2026&nbsp;?</summary>
+        <div class="ans">Le FOP 2026 est une initiative de la FASLG et de Mapou Lab qui vise à aider les jeunes à mieux comprendre les filières, les métiers, les opportunités académiques et les parcours professionnels possibles.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Quand aura lieu le forum&nbsp;?</summary>
+        <div class="ans">Le forum aura lieu le samedi 30 mai 2026, de 9h00 à 17h00.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Où aura lieu le forum&nbsp;?</summary>
+        <div class="ans">À l'Institution Saint-Louis de Gonzague, située à Delmas 31, 33.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Le forum est-il seulement en présentiel&nbsp;?</summary>
+        <div class="ans">Non. Le forum est organisé en format hybride. Les participants pourront y prendre part en présentiel sur le campus ou en ligne, depuis n'importe où en Haïti.</div>
+      </details>
+      <details class="faq-item">
+        <summary>À qui s'adresse le forum&nbsp;?</summary>
+        <div class="ans">Le forum s'adresse principalement aux élèves du secondaire, notamment les élèves de NS1 à NS4. Il concerne aussi les parents, écoles, universités, institutions, professionnels et partenaires intéressés par l'orientation des jeunes.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Qu'est-ce qu'un élève pourra trouver au forum&nbsp;?</summary>
+        <div class="ans">Les élèves pourront participer à des panels, ateliers, échanges avec des professionnels, kiosques d'universités et institutions, ainsi qu'à des sessions sur les métiers d'avenir, le numérique, le leadership, le freelancing et l'intelligence artificielle.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Comment réserver sa place&nbsp;?</summary>
+        <div class="ans">Les participants peuvent réserver leur place via la plateforme officielle <a href="https://www.fophaiti.com" target="_blank" rel="noopener">www.fophaiti.com</a>.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Jusqu'à quand peut-on réserver&nbsp;?</summary>
+        <div class="ans">Les réservations sont ouvertes jusqu'au 25 mai 2026.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-brand">
+          <span class="foot-brand-mark"><img src="assets/logo.svg" alt="Logo FOP 2026" width="38" height="38" /></span>
+          FOP 2026
+        </div>
+        <p>Le Forum d'Orientation Professionnelle 2026 est une initiative de la Fondation des Anciens de l'Institution Saint-Louis de Gonzague, en collaboration avec Mapou Lab, pour aider les jeunes à comprendre, choisir et réussir leur avenir.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#program">Programme</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#panels">Panels &amp; ateliers</a></li>
+          <li><a href="#exposants">Exposants</a></li>
+          <li><a href="#platform">Plateforme</a></li>
+          <li><a href="#partners">Partenaires</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Liens utiles</h5>
+        <ul>
+          <li><a href="https://www.fophaiti.com" target="_blank" rel="noopener">www.fophaiti.com</a></li>
+          <li><a href="https://www.faslght.org" target="_blank" rel="noopener">www.faslght.org</a></li>
+          <li><a href="https://www.mapoulab.com" target="_blank" rel="noopener">www.mapoulab.com</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <div class="foot-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> faslg33@gmail.com</div>
+        <div class="foot-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +509 2813-2754</div>
+        <div class="foot-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +509 3409-2249</div>
+        <div class="foot-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Campus ISLG, Delmas 31, 33</div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <div>© 2026 FOP — FASLG &amp; Mapou Lab. Tous droits réservés.</div>
+      <div>Comprendre · Choisir · Réussir</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const nav = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => nav.classList.remove('open'));
+  });
+
+  // Close other FAQs when one opens (single-open accordion)
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        document.querySelectorAll('.faq-item').forEach(i => { if (i !== item) i.open = false; });
+      }
+    });
+  });
+
+  // Targeted scroll reveal: section-heads + cards (staggered per grid)
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: .08, rootMargin: '0px 0px -40px 0px' });
+
+  // Block-level reveals (the wrappers themselves)
+  document.querySelectorAll(
+    '.section-head, .brief-grid, .workshop-chips, .platform-card, .register-grid, .faq-list'
+  ).forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+  // Per-child staggered reveals inside grids
+  document.querySelectorAll(
+    '.stat-grid, .mission-cards, .program-grid, .panels-grid, .audience-grid, .partner-row, .org-grid, ' +
+    '.agenda-list, .exposants-grid, .roadmap-grid'
+  ).forEach(grid => {
+    [...grid.children].forEach((child, i) => {
+      child.classList.add('reveal');
+      child.style.setProperty('--reveal-delay', (i * 60) + 'ms');
+      io.observe(child);
+    });
+  });
+
+  // Nav shadow on scroll (reuse existing `nav` const declared above)
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="FOP — Forum d'Orientation Professionnelle">
+  <circle cx="60" cy="60" r="58" fill="#E97214"/>
+  <g fill="#ffffff">
+    <!-- signature swoosh / crescent, upper-left -->
+    <path d="M28 28c14-6 26-3 31 2-13-1-23 6-27 19-2 6-6 9-11 7-2-12 1-22 7-28z"/>
+    <!-- F -->
+    <path d="M37 52h13.5v7h-8.5v6.5h7.5v7h-7.5V84h-5z"/>
+    <!-- O (ring) -->
+    <path d="M70 49.5a17.5 17.5 0 1 0 .01 0zm0 9.5a8 8 0 1 1-.01 0z"/>
+    <!-- P -->
+    <path d="M92 52h10.5a10 10 0 0 1 0 20H97v12h-5zm5 7v6h4.5a3 3 0 0 0 0-6z"/>
+  </g>
+</svg>
